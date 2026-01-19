@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="ka">
+<html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Countdown</title>
+  <title>Paata’s 50th Anniversary Party</title>
 
   <style>
     :root { color-scheme: dark; }
@@ -37,16 +37,21 @@
 
     .wrap{
       text-align:center;
-      padding:24px;
+      padding:28px;
       backdrop-filter: blur(6px);
     }
 
+    .title{
+      font-size:26px;
+      font-weight:600;
+      margin-bottom:6px;
+      letter-spacing:.02em;
+    }
+
     .label{
-      letter-spacing:.12em;
-      text-transform:uppercase;
-      opacity:.75;
-      font-size:12px;
-      margin-bottom:8px;
+      font-size:14px;
+      opacity:.8;
+      margin-bottom:10px;
     }
 
     .time{
@@ -56,36 +61,41 @@
       margin:10px 0 14px;
     }
 
-    .sub{
-      opacity:.75;
+    .details{
       font-size:14px;
+      opacity:.85;
+      line-height:1.6;
     }
   </style>
 </head>
 
 <body>
   <div class="wrap">
-    <div class="label">დარჩენილია</div>
-    <div id="t" class="time">-- დღე --:--:--</div>
-    <div id="when" class="sub"></div>
+    <div class="title">Paata’s 50th Anniversary Party</div>
+    <div class="label">Time remaining</div>
+
+    <div id="t" class="time">-- days --:--:--</div>
+
+    <div id="when" class="details"></div>
+    <div class="details">
+      Location: Tsiskvili Theatre, Beliashvili 99
+    </div>
   </div>
 
 <script>
-  // ღონისძიება: 03.02.2026 19:00 (თბილისის დროით)
+  // Event date: February 3, 2026, 19:00 (Tbilisi time)
   const EVENT_ISO = "2026-02-03T19:00:00+04:00";
   const deadlineMs = Date.parse(EVENT_ISO);
 
   function pad2(n){ return String(n).padStart(2,"0"); }
 
   const eventDate = new Date(deadlineMs);
-
-  // დღე.თვე.წელი ფორმატით
   const day   = pad2(eventDate.getDate());
   const month = pad2(eventDate.getMonth() + 1);
   const year  = eventDate.getFullYear();
 
   document.getElementById("when").textContent =
-    `Event: ${day}.${month}.${year}, 19:00`;
+    `Event date: ${day}.${month}.${year} at 19:00`;
 
   function tick(){
     let diff = deadlineMs - Date.now();
@@ -103,7 +113,7 @@
     const secs = rem2 % 60;
 
     document.getElementById("t").textContent =
-      `${days} დღე ${pad2(hours)}:${pad2(mins)}:${pad2(secs)}`;
+      `${days} days ${pad2(hours)}:${pad2(mins)}:${pad2(secs)}`;
   }
 
   tick();
